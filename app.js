@@ -58,7 +58,7 @@ app.use(cors({
 }));
 
 app.use(session({
-    secret: process.env.SESSION_SECRET || '9876543210fedcba0987654321fedcba0987654321fedcba0987654321fedcba0987654321fedcba0987654321fedcba0987654321fedcba',
+    secret: process.env.SESSION_SECRET || require('crypto').randomBytes(32).toString('hex'),
     resave: false,
     saveUninitialized: false,
     cookie:{
